@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strongside Capital</title>
 <meta name="description" content="Strongside Capital is Trevor Dong's concentrated portfolio of AI compute companies (Nvidia, TSMC), with position theses, a daily-updated track record vs. SMH and the S&P 500, and risk metrics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2216%22%20fill%3D%22%2312192e%22/%3E%3Cpolyline%20points%3D%226%2C23%2012%2C18%2015%2C20%2022%2C13%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2222%22%20y1%3D%2213%22%20x2%3D%2224.5%22%20y2%3D%2210.5%22%20stroke%3D%22%23cea84a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M22.5%206l4%204M26.5%206l-4%204%22%20stroke%3D%22%23cea84a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <meta name="author" content="Trevor Dong">
 <link rel="canonical" href="https://trevordong.github.io/strongside-capital/">
 <meta property="og:type" content="website">
@@ -18,22 +19,25 @@
 /* VOICE work: a small fund's public factsheet, read by bankers in a minute
    IDEA the one-page tear sheet a fund hands an allocator, set like a financial paper's markets page
    PICTURE the active book drawn as one full-width allocation bar, then performance vs benchmarks as ranked bars
-   COLOUR pale pink paper, near-black ink, claret (Maroon) leads, teal for benchmarks
+   COLOUR from the logo: navy field, gold accent, white; steel blue for benchmarks
    TYPE Libre Franklin 800 display + Libre Franklin text
    LAYOUT laptop: title and key figures over the allocation bar, chart band below; phone: stacked in that order */
-:root{color-scheme:light dark;--bg:light-dark(#fff1ec,#1c1512);--paper:light-dark(#ffe3dc,#261c18);--ink:light-dark(#1a1817,#f3ebe7);--mute:light-dark(#5e5450,#b9aca6);--rule:light-dark(#e3c3b8,#3e302b);--claret:light-dark(#990f3d,#e0567f);--teal:light-dark(#0d7680,#4fb3bc);--grey:light-dark(#9a8d88,#7d706b);--neg:light-dark(#990f3d,#e0567f);--pos:light-dark(#0d7680,#4fb3bc)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1020);--paper:light-dark(#f2f4f8,#12192e);--ink:light-dark(#12192e,#eef0f6);--mute:light-dark(#525d77,#a7afc4);--rule:light-dark(#dce0e9,#28335a);--gold:#cea84a;--goldink:light-dark(#8a6914,#e2c26e);--navy:#12192e;--steel:light-dark(#3d5394,#8fa3d6);--grey:light-dark(#9aa1b2,#5f6985);--neg:light-dark(#b4472f,#ec8b73);--pos:light-dark(#2a7a58,#6cc79c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--claret)}
+a{color:var(--goldink)}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .paper{background:var(--paper)}
-nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:12px max(5vw,16px)}
+.hero{--ink:#ffffff;--mute:#b8c0d6;--rule:#2a355a;--neg:#ec8b73;--pos:#6cc79c;background:var(--navy);color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px max(5vw,16px);border-bottom:1px solid #28335a}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
-nav b{font-weight:800;font-size:17px;letter-spacing:-.01em;margin-right:auto}
-nav a{color:var(--bg);text-decoration:none;font-size:15px;opacity:.85}
+nav b{font-weight:800;font-size:17px;letter-spacing:-.01em;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav b svg{width:30px;height:30px;flex:none}
+nav a{color:#fff;text-decoration:none;font-size:15px;opacity:.85}
 nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;text-wrap:balance}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;text-wrap:balance}
@@ -46,11 +50,11 @@ h3{font-size:18px;margin:0 0 6px;font-weight:600}
 .fig-l{font-size:14px;color:var(--mute);margin-top:6px}
 .neg{color:var(--neg)}.pos{color:var(--pos)}
 .alloc{margin-top:34px}
-.bar{display:flex;height:clamp(84px,12vw,128px);border:1px solid var(--ink)}
+.bar{display:flex;height:clamp(84px,12vw,128px);border:1px solid #3a4670}
 .seg{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;color:#fff;overflow:hidden}
 .seg b{font-size:clamp(20px,3vw,30px);font-weight:800;line-height:1}
 .seg span{font-size:14px;opacity:.9}
-.s-nvda{background:var(--claret)}.s-tsm{background:var(--teal)}.s-cash{background:var(--grey)}
+.s-nvda{background:var(--gold);color:var(--navy)}.s-tsm{background:#8fa3d6;color:var(--navy)}.s-cash{background:#5f6985}
 .alloc-key{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:8px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .rows{display:grid;gap:10px}
@@ -81,10 +85,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 ol.process{margin:0;padding-left:1.2em}
 ol.process li{margin-bottom:8px}
-.cta{display:inline-block;background:var(--claret);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;margin:8px 12px 0 0;min-height:44px}
+.cta{display:inline-block;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:600;padding:12px 20px;margin:8px 12px 0 0;min-height:44px}
 .cta.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.cta:focus-visible,nav a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-footer{background:var(--ink);color:var(--bg);font-size:13px}
+.cta:focus-visible,nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{background:var(--navy);color:#fff;font-size:13px}
 footer p{margin:0 0 8px;max-width:90ch;opacity:.85}
 @media(max-width:820px){.head,.grid2,.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.row{grid-template-columns:7.2em minmax(0,1fr) 4.2em;font-size:14px}table{font-size:13px}th,td{padding:8px 5px}.seg span{display:none}nav a{font-size:14px}}
@@ -92,9 +96,9 @@ footer p{margin:0 0 8px;max-width:90ch;opacity:.85}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Strongside Capital</b><a href="#performance">Performance</a><a href="#positions">Positions</a><a href="#risk">Risk</a><a href="#about">Approach</a><a href="https://strongsidecapital.substack.com">Research</a></div></div></nav>
+<nav><div class="wrap"><b><svg viewBox="0 0 32 32" aria-hidden="true"><polyline points="4,24 11,18 15,21 23,12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><line x1="23" y1="12" x2="26" y2="9" stroke="#cea84a" stroke-width="3.2" stroke-linecap="round"/><path d="M23.5 3.5l5 5M28.5 3.5l-5 5" stroke="#cea84a" stroke-width="2.6" stroke-linecap="round"/></svg>Strongside Capital</b><a href="#performance">Performance</a><a href="#positions">Positions</a><a href="#risk">Risk</a><a href="#about">Approach</a><a href="https://strongsidecapital.substack.com">Research</a></div></div></nav>
 
-<header class="band">
+<header class="band hero">
 <div class="wrap">
 <div class="head">
 <div>
@@ -242,8 +246,8 @@ document.getElementById("riskfigs").innerHTML = rf.map(([n,l,s]) =>
 /* since-launch line chart */
 const svg = document.getElementById("sinceSvg");
 const series = [
-  {k:"Book", f:p=>bookVal(p)/bookVal(base)*100, c:"var(--claret)", wd:3},
-  {k:"SMH", f:p=>p.SMH/base.SMH*100, c:"var(--teal)", wd:1.6},
+  {k:"Book", f:p=>bookVal(p)/bookVal(base)*100, c:"var(--gold)", lc:"var(--goldink)", wd:3},
+  {k:"SMH", f:p=>p.SMH/base.SMH*100, c:"var(--steel)", wd:1.6},
   {k:"S&P 500", f:p=>p.SPX/base.SPX*100, c:"var(--grey)", wd:1.6}
 ];
 const draw = () => {
@@ -261,7 +265,7 @@ const draw = () => {
   series.forEach(s => {
     const pts = HISTORY.map((p,i) => `${x(i).toFixed(1)},${y(s.f(p)).toFixed(1)}`).join(" ");
     const lv = s.f(HISTORY[n-1]);
-    g += `<polyline points="${pts}" fill="none" stroke="${s.c}" stroke-width="${s.wd}" stroke-linejoin="round"/><text x="${W-R+6}" y="${y(lv)+4}" style="fill:${s.c};font-weight:600">${s.k} ${lv.toFixed(1)}</text>`;
+    g += `<polyline points="${pts}" fill="none" stroke="${s.c}" stroke-width="${s.wd}" stroke-linejoin="round"/><text x="${W-R+6}" y="${y(lv)+4}" style="fill:${s.lc||s.c};font-weight:600">${s.k} ${lv.toFixed(1)}</text>`;
   });
   svg.innerHTML = g;
 };
